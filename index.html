@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Morse Interaktif</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tree.css">
+    <link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+    <nav class="top-nav" aria-label="Navigasi Utama">
+        <button class="tab-btn active" data-tab="pohon" type="button">🌳 Pohon Morse</button>
+        <button class="tab-btn" data-tab="materi" type="button">📚 Materi</button>
+        <button class="tab-btn" data-tab="kuis" type="button">📝 Kuis</button>
+    </nav>
+
+    <main id="tab-pohon" class="main-layout">
+        <section class="tree-section">
+            <div class="tree-scale-wrap">
+                <div id="morseTree" class="tree-container">
+                    <svg id="treeLines" class="tree-lines" width="860" height="870" viewBox="0 0 860 870"></svg>
+                    <div id="node-start" class="node start-node active">⊕</div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="control-section">
+            <h1 class="main-title">Pohon Sandi Morse</h1>
+
+            <div class="display-box">
+                <div class="label">Sandi Aktif</div>
+                <div id="morseLive" class="morse-live">...</div>
+            </div>
+
+            <div class="display-box">
+                <div class="label">Hasil Terjemahan</div>
+                <div id="textOutput" class="text-output">SIAP...</div>
+            </div>
+
+            <div class="row" style="margin:0;">
+                <button id="clearBtn" class="btn-main secondary" type="button">Reset</button>
+            </div>
+
+            <div class="display-box">
+                <div class="label">Keypad Manual</div>
+                <div class="morse-keypad">
+                    <button id="keyDotBtn" class="key-btn" type="button">. (Titik)</button>
+                    <button id="keyDashBtn" class="key-btn" type="button">- (Strip)</button>
+                    <button id="keyCommitBtn" class="key-btn" type="button">Benar</button>
+                    <button id="keySpaceBtn" class="key-btn" type="button">Spasi</button>
+                    <button id="keyBackBtn" class="key-btn" type="button">⌫</button>
+                </div>
+            </div>
+
+            <div class="hint">
+                <b>Cara pakai:</b><br>
+                • Klik huruf di pohon untuk memutar suara morse<br>
+                • Gunakan <b>Keypad Manual</b> untuk menyusun titik (.) dan strip (-), lalu tekan <b>Benar</b>.<br>
+                • Keyboard: tahan <b>Enter</b> (titik/strip), <b>Spasi</b> (jarak kata), <b>Backspace</b> (hapus).
+            </div>
+        </aside>
+    </main>
+
+    <section id="tab-materi" class="page-panel hidden">
+        <iframe id="materiFrame" src="materi.html" title="Materi Sandi Morse"></iframe>
+    </section>
+
+    <section id="tab-kuis" class="page-panel hidden">
+        <div class="card">
+            <h2 style="margin-top:0;">📝 Pengaturan Kuis</h2>
+            <p>Pilih jenis soal dan tingkat kesulitan sebelum membuka halaman kuis.</p>
+
+            <div class="label">Jenis Soal</div>
+            <div class="row" id="jenisKuis">
+                <button class="chip active" data-jenis="h2m" type="button">Huruf &rarr; Sandi</button>
+                <button class="chip" data-jenis="m2h" type="button">Sandi &rarr; Huruf</button>
+                <button class="chip" data-jenis="mix" type="button">Campuran</button>
+            </div>
+
+            <div class="label">Tingkat Kesulitan</div>
+            <div class="row" id="levelKuis">
+                <button class="chip active" data-level="easy" type="button">Easy (4 Pilihan)</button>
+                <button class="chip" data-level="medium" type="button">Medium (5 Pilihan)</button>
+                <button class="chip" data-level="hard" type="button">Hard (5 Pilihan)</button>
+            </div>
+
+            <button id="openQuizBtn" class="btn-main accent" type="button">Kerjakan Soal</button>
+        </div>
+
+        <section class="card scoring-card" aria-label="Riwayat Skoring Kuis">
+            <div class="scoring-header">
+                <div>
+                    <h3>📊 Riwayat Skoring Poin</h3>
+                    <div id="menuScoringSummary" class="scoring-summary">Belum ada riwayat bermain.</div>
+                </div>
+                <button id="menuResetScoreBtn" class="btn-main secondary" type="button">Hapus Riwayat</button>
+            </div>
+
+            <div class="scoring-table-wrap">
+                <table class="scoring-table">
+                    <thead>
+                        <tr>
+                            <th>Main</th>
+                            <th>Waktu</th>
+                            <th>Jenis</th>
+                            <th>Level</th>
+                            <th>Benar</th>
+                            <th>Poin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menuScoringTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; color:#64748b;">Belum ada data skor tersimpan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+    <script src="js/morse-data.js"></script>
+    <script src="js/audio-cw.js"></script>
+    <script src="js/tree-view.js"></script>
+    <script src="js/input-engine.js"></script>
+    <script src="js/skoring.js"></script>
+    <script src="js/quiz-menu.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (() => {
+            const tbody = document.getElementById('menuScoringTableBody');
+            const summary = document.getElementById('menuScoringSummary');
+            if (!tbody || !summary) return;
+
+            function syncTable() {
+                if (window.Skoring?.renderTable) {
+                    window.Skoring.renderTable(tbody, summary);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', syncTable);
+            window.addEventListener('hashchange', syncTable);
+            window.addEventListener('pageshow', syncTable);
+            setTimeout(syncTable, 120);
+        })();
+    </script>
+</body>
+</html>

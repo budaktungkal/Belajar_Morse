@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Sandi Morse</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/control.css">
+    <link rel="stylesheet" href="css/kuis.css">
+</head>
+<body>
+    <div class="kuis-page">
+        <header class="kuis-topbar">
+            <button id="backBtn" class="home-btn" type="button" aria-label="Kembali ke menu Kuis">
+                <span aria-hidden="true">🏠</span>
+                <span>Home</span>
+            </button>
+
+            <div class="kuis-meta-group">
+                <span id="modeBadge" class="meta-pill">🔒 Huruf &rarr; Sandi</span>
+                <span id="levelBadge" class="meta-pill">🔒 Easy (1 Huruf)</span>
+                <span id="scoreLabel" class="score-pill">Skor: 0</span>
+            </div>
+        </header>
+
+        <main class="soal-card">
+            <div id="soalCounter" class="soal-counter">Soal 1 dari 10</div>
+            <h1 id="soalInstruction" class="soal-instruction">Pilih Sandi Morse yang tepat untuk teks berikut:</h1>
+
+            <div id="soalPrompt" class="prompt-box">A</div>
+
+            <div id="optionsGrid" class="options-stack" role="group" aria-label="Pilihan jawaban"></div>
+
+            <div id="feedbackWrap" class="mini-toast-wrap hidden" role="status" aria-live="polite">
+                <div id="feedbackBanner" class="mini-toast">
+                    <span id="feedbackBadge" class="toast-badge"></span>
+                    <span id="feedbackText"></span>
+                    <span id="feedbackSub" class="toast-sub"></span>
+                </div>
+                <div id="autoProgressTrack" class="auto-progress-track">
+                    <div id="autoProgressFill" class="auto-progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="summaryBox" class="summary-box hidden">
+                <h2 style="margin:0 0 8px; color:#0369a1;">Sesi Selesai</h2>
+                <p id="summaryText" style="margin:0 0 14px; font-weight:700; color:#0f172a;"></p>
+                <div class="row" style="margin:0;">
+                    <button id="finishBackBtn" class="btn-main accent" type="button">Kembali ke Tab Kuis</button>
+                    <button id="ulangBtn" class="btn-main secondary" type="button">Main Lagi</button>
+                </div>
+            </div>
+
+            <div class="kuis-footer">
+                <button id="ulangFooterBtn" class="btn-main secondary" type="button">Ulangi Sesi</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="backModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backModalTitle">
+        <div class="modal-card">
+            <h2 id="backModalTitle" style="margin:0 0 8px; font-size:19px; color:#0f172a;">Kembali ke Menu Kuis?</h2>
+            <p style="margin:0 0 18px; color:#475569; font-size:14px; line-height:1.55;">
+                Progress soal sesi ini belum tersimpan ke riwayat poin. Pilih lanjutkan soal atau kembali ke tab Kuis.
+            </p>
+            <div class="row" style="justify-content:flex-end; margin:0;">
+                <button id="continueQuizBtn" class="btn-main accent" type="button">Lanjutkan Soal</button>
+                <button id="confirmBackBtn" class="btn-main secondary" type="button">Kembali ke Kuis</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/morse-data.js"></script>
+    <script src="js/skoring.js"></script>
+    <script>
+        (() => {
+            const STORAGE_TAB_KEY = 'morse_active_tab';
+            const BANK = {
+                easy: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'W', 'Y'],
+                medium: ['PRAMUKA', 'PANDEGA', 'MORSE', 'SANDI', 'KOMPAS', 'SINYAL', 'DARURAT', 'TELKOM'],
+                hard: ['SIAP SEDIA', 'SALAM PRAMUKA', 'POS UTAMA', 'TITIK STRIP']
+            };
+
+            const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+            const TOTAL_SOAL = 10;
+            const POIN_PER_SOAL = 10;
+            const AUTO_NEXT_MS = 2700;
+            const FINISH_DELAY_MS = 1800;
+
+            const params = new URLSearchParams(window.location.search);
+            const jenis = ['h2m', 'm2h', 'mix'].includes(params.get('jenis')) ? params.get('jenis') : 'h2m';
+            const level = ['easy', 'medium', 'hard'].includes(params.get('level')) ? params.get('level') : 'easy';
+
+            let questions = [];
+            let index = 0;
+            let score = 0;
+            let correctCount = 0;
+            let answered = false;
+            let sessionFinished = false;
+            let autoNextTimer = null;
+
+            const morseMap = window.MorseData?.MORSE_MAP || {};
+
+            function clearAutoNext() {
+                if (autoNextTimer) {
+                    clearTimeout(autoNextTimer);
+                    autoNextTimer = null;
+                }
+            }
+
+            function goToQuizTab() {
+                clearAutoNext();
+                try {
+                    sessionStorage.setItem(STORAGE_TAB_KEY, 'kuis');
+                } catch (_) {}
+                window.location.replace('index.html#kuis');
+            }
+
+            function getOptionCount(lvl) {
+                return lvl === 'easy' ? 4 : 5;
+            }
+
+            function textToMorse(text) {
+                return text
+                    .split(' ')
+                    .map(word => word.split('').map(ch => morseMap[ch] || '').join(' '))
+                    .join('  /  ');
+            }
+
+            function shuffle(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function pickMode() {
+                if (jenis === 'mix') return Math.random() < 0.5 ? 'h2m' : 'm2h';
+                return jenis;
+            }
+
+            function renderBadges() {
+                const modeText = { h2m: 'Huruf → Sandi', m2h: 'Sandi → Huruf', mix: 'Campuran' }[jenis];
+                const levelText = { easy: 'Easy (1 Huruf)', medium: 'Medium (Kata)', hard: 'Hard (Kalimat)' }[level];
+                document.getElementById('modeBadge').textContent = `🔒 ${modeText}`;
+                document.getElementById('levelBadge').textContent = `🔒 ${levelText}`;
+            }
+
+            function buildSession() {
+                clearAutoNext();
+                const pool = BANK[level] || BANK.easy;
+                const optionCount = getOptionCount(level);
+
+                questions = Array.from({ length: TOTAL_SOAL }, () => {
+                    const target = pool[Math.floor(Math.random() * pool.length)];
+                    const mode = pickMode();
+                    const correctVal = mode === 'h2m' ? textToMorse(target) : target;
+
+                    const distractors = shuffle(pool.filter(item => item !== target))
+                        .slice(0, optionCount - 1)
+                        .map(item => (mode === 'h2m' ? textToMorse(item) : item));
+
+                    const options = shuffle([correctVal, ...distractors]);
+                    return { target, mode, morse: textToMorse(target), correctVal, options };
+                });
+
+                index = 0;
+                score = 0;
+                correctCount = 0;
+                answered = false;
+                sessionFinished = false;
+
+                document.getElementById('summaryBox').classList.add('hidden');
+                document.getElementById('ulangFooterBtn').classList.remove('hidden');
+                renderBadges();
+                renderQuestion();
+            }
+
+            function renderQuestion() {
+                answered = false;
+                const q = questions[index];
+                const grid = document.getElementById('optionsGrid');
+                const feedbackWrap = document.getElementById('feedbackWrap');
+                const fill = document.getElementById('autoProgressFill');
+
+                document.getElementById('soalCounter').textContent = `Soal ${index + 1} dari ${TOTAL_SOAL}`;
+                document.getElementById('scoreLabel').textContent = `Skor: ${score}`;
+
+                if (q.mode === 'h2m') {
+                    document.getElementById('soalInstruction').textContent = 'Pilih Sandi Morse yang tepat untuk teks berikut:';
+                    document.getElementById('soalPrompt').textContent = q.target;
+                } else {
+                    document.getElementById('soalInstruction').textContent = 'Pilih teks yang tepat untuk Sandi Morse berikut:';
+                    document.getElementById('soalPrompt').textContent = q.morse;
+                }
+
+                feedbackWrap.classList.add('hidden');
+                fill.style.transition = 'none';
+                fill.style.transform = 'scaleX(1)';
+
+                grid.innerHTML = '';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-row-btn';
+                    btn.innerHTML = `
+                        <span class="option-letter">${LETTERS[idx]}</span>
+                        <span class="option-value">${opt}</span>
+                    `;
+                    btn.addEventListener('click', () => handleSelectOption(opt, btn));
+                    grid.appendChild(btn);
+                });
+            }
+
+            function handleSelectOption(selected, clickedBtn) {
+                if (answered || sessionFinished) return;
+                answered = true;
+
+                const q = questions[index];
+                const allBtns = [...document.querySelectorAll('#optionsGrid .option-row-btn')];
+                const feedbackWrap = document.getElementById('feedbackWrap');
+                const banner = document.getElementById('feedbackBanner');
+                const badgeEl = document.getElementById('feedbackBadge');
+                const textEl = document.getElementById('feedbackText');
+                const subEl = document.getElementById('feedbackSub');
+                const trackEl = document.getElementById('autoProgressTrack');
+                const fill = document.getElementById('autoProgressFill');
+
+                allBtns.forEach(btn => {
+                    btn.disabled = true;
+                    const val = btn.querySelector('.option-value')?.textContent;
+                    if (val === q.correctVal) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                const isCorrect = selected === q.correctVal;
+                banner.className = `mini-toast ${isCorrect ? 'correct' : 'wrong'}`;
+
+                if (isCorrect) {
+                    score += POIN_PER_SOAL;
+                    correctCount += 1;
+                    badgeEl.textContent = `+${POIN_PER_SOAL} POIN`;
+                    textEl.textContent = '✨ Mantap, benar!';
+                    subEl.textContent = `(${q.correctVal})`;
+                } else {
+                    clickedBtn.classList.add('wrong');
+                    badgeEl.textContent = '+0 POIN';
+                    textEl.textContent = '🙈 Hampir!';
+                    subEl.textContent = `Jawaban: ${q.correctVal}`;
+                }
+
+                document.getElementById('scoreLabel').textContent = `Skor: ${score}`;
+                feedbackWrap.classList.remove('hidden');
+
+                if (index < TOTAL_SOAL - 1) {
+                    trackEl.classList.remove('hidden');
+                    subEl.textContent += ' • brikutnya ...';
+                    fill.style.transition = 'none';
+                    fill.style.transform = 'scaleX(1)';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            fill.style.transition = `transform ${AUTO_NEXT_MS}ms linear`;
+                            fill.style.transform = 'scaleX(0)';
+                        });
+                    });
+                    autoNextTimer = setTimeout(() => {
+                        index += 1;
+                        renderQuestion();
+                    }, AUTO_NEXT_MS);
+                } else {
+                    trackEl.classList.add('hidden');
+                    subEl.textContent += ' • nyimpen skor...';
+                    autoNextTimer = setTimeout(finishSession, FINISH_DELAY_MS);
+                }
+            }
+
+            function finishSession() {
+                if (sessionFinished) return;
+                sessionFinished = true;
+                clearAutoNext();
+
+                const entry = window.Skoring?.recordSession?.({
+                    jenis,
+                    level,
+                    score,
+                    correct: correctCount,
+                    total: TOTAL_SOAL
+                });
+
+                const deltaMsg = entry?.hasPrev
+                    ? ` (Perubahan: ${entry.delta > 0 ? '+' + entry.delta : entry.delta} poin)`
+                    : ' (Sesi pertama)';
+
+                document.getElementById('optionsGrid').innerHTML = '';
+                document.getElementById('feedbackWrap').classList.add('hidden');
+                document.getElementById('ulangFooterBtn').classList.add('hidden');
+                document.getElementById('soalInstruction').textContent = 'Rekap Hasil Kuis';
+                document.getElementById('soalPrompt').textContent = `${score} / ${TOTAL_SOAL * POIN_PER_SOAL}`;
+
+                const summaryBox = document.getElementById('summaryBox');
+                document.getElementById('summaryText').textContent =
+                    `Benar ${correctCount} dari ${TOTAL_SOAL} soal${deltaMsg}. Riwayat sudah tersimpan di tab Kuis.`;
+                summaryBox.classList.remove('hidden');
+            }
+
+            const backModal = document.getElementById('backModal');
+            document.getElementById('backBtn').addEventListener('click', () => {
+                backModal.classList.remove('hidden');
+            });
+            document.getElementById('continueQuizBtn').addEventListener('click', () => {
+                backModal.classList.add('hidden');
+            });
+            document.getElementById('confirmBackBtn').addEventListener('click', goToQuizTab);
+            document.getElementById('finishBackBtn').addEventListener('click', goToQuizTab);
+
+            document.getElementById('ulangBtn').addEventListener('click', buildSession);
+            document.getElementById('ulangFooterBtn').addEventListener('click', buildSession);
+
+            buildSession();
+        })();
+    </script>
+</body>
+</html>

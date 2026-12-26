@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Sandi Morse</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tree.css">
+    <link rel="stylesheet" href="css/control.css">
+</head>
+<body class="materi-body">
+
+<div class="materi-wrap">
+    <div class="card">
+        <h2>📚 Materi Sandi Morse</h2>
+        <p>Pilih sub-materi di bawah ini untuk belajar pelan-pelan:</p>
+
+        <div class="row" id="subMateriNav">
+            <button class="chip active" data-sub="pola" type="button">1. Pengelompokan Pola &amp; Kebalikan</button>
+            <button class="chip" data-sub="substitusi" type="button">2. Substitusi (Ano Bonaparte)</button>
+            <button class="chip" data-sub="pohon" type="button">3. Pohon Morse &amp; Cara Bacanya</button>
+        </div>
+
+        <div class="sub-materi-box" id="sub-pola">
+            <h3>1. Pengelompokan Pola &amp; Kebalikan</h3>
+            <p>Kelompokkan huruf yang polanya sama atau saling berkebalikan antara <b>titik (.)</b> dan <b>strip (-)</b> agar lebih cepat diingat.</p>
+
+            <div class="materi-grid">
+                <div class="sub-box">
+                    <h4>Pola Murni Titik (.)</h4>
+                    <ul>
+                        <li><b>E</b> = <code>.</code> (1 titik)</li>
+                        <li><b>I</b> = <code>..</code> (2 titik)</li>
+                        <li><b>S</b> = <code>...</code> (3 titik)</li>
+                        <li><b>H</b> = <code>....</code> (4 titik)</li>
+                    </ul>
+                </div>
+
+                <div class="sub-box">
+                    <h4>Pola Murni Strip (-)</h4>
+                    <ul>
+                        <li><b>T</b> = <code>-</code> (1 strip)</li>
+                        <li><b>M</b> = <code>--</code> (2 strip)</li>
+                        <li><b>O</b> = <code>---</code> (3 strip)</li>
+                        <li><b>KH</b> = <code>----</code> (4 strip)</li>
+                    </ul>
+                </div>
+
+                <div class="sub-box">
+                    <h4>Pasangan Kebalikan</h4>
+                    <ul>
+                        <li><b>A</b> (<code>.-</code>) ↔ <b>N</b> (<code>-.</code>)</li>
+                        <li><b>D</b> (<code>-..</code>) ↔ <b>U</b> (<code>..-</code>)</li>
+                        <li><b>B</b> (<code>-...</code>) ↔ <b>V</b> (<code>...-</code>)</li>
+                        <li><b>F</b> (<code>..-.</code>) ↔ <b>L</b> (<code>.-..</code>)</li>
+                        <li><b>G</b> (<code>--.</code>) ↔ <b>W</b> (<code>.--</code>)</li>
+                        <li><b>K</b> (<code>-.-</code>) ↔ <b>R</b> (<code>.-.</code>)</li>
+                        <li><b>P</b> (<code>.--.</code>) ↔ <b>X</b> (<code>-..-</code>)</li>
+                        <li><b>Q</b> (<code>--.-</code>) ↔ <b>Y</b> (<code>-.--</code>)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-materi-box hidden" id="sub-substitusi">
+            <h3>2. Metode Substitusi (Lirik Ano Bonaparte)</h3>
+            <p>Metode substitusi memakai kata kunci atau lirik hafalan untuk membantu mengingat kode titik dan strip tiap huruf.</p>
+
+            <div class="sub-box" style="margin-bottom:14px;">
+                <h4>Penjelasan Tanda Titik (.) dan Strip (-)</h4>
+                <ul>
+                    <li><b>Titik (<code>.</code>)</b> = bunyi pendek (<i>dit</i>), atau pada metode vokal diwakili vokal selain <b>O</b> (<b>A, I, U, E</b>).</li>
+                    <li><b>Strip (<code>-</code>)</b> = bunyi panjang (<i>dah</i>), atau pada metode vokal diwakili huruf <b>O</b>.</li>
+                </ul>
+            </div>
+
+            <div class="sub-box">
+                <h4>Daftar Kata Kunci Substitusi (A–Z)</h4>
+                <div class="lirik-grid">
+                    <div><b>A</b>: Ano <code>.-</code></div>
+                    <div><b>B</b>: Bonaparte <code>-...</code></div>
+                    <div><b>C</b>: Coba-coba <code>-.-.</code></div>
+                    <div><b>D</b>: Dominan <code>-..</code></div>
+                    <div><b>E</b>: Egg <code>.</code></div>
+                    <div><b>F</b>: Father Johan <code>..-.</code></div>
+                    <div><b>G</b>: Golongan <code>--.</code></div>
+                    <div><b>H</b>: Himalaya <code>....</code></div>
+                    <div><b>I</b>: Islam <code>..</code></div>
+                    <div><b>J</b>: Jago Loro <code>.---</code></div>
+                    <div><b>K</b>: Komando <code>-.-</code></div>
+                    <div><b>L</b>: Lemonade <code>.-..</code></div>
+                    <div><b>M</b>: Motor <code>--</code></div>
+                    <div><b>N</b>: Notes <code>-.</code></div>
+                    <div><b>O</b>: Otomo <code>---</code></div>
+                    <div><b>P</b>: Pertolongan <code>.--.</code></div>
+                    <div><b>Q</b>: Qomokaro <code>--.-</code></div>
+                    <div><b>R</b>: Rasohe <code>.-.</code></div>
+                    <div><b>S</b>: Sahara <code>...</code></div>
+                    <div><b>T</b>: Tong <code>-</code></div>
+                    <div><b>U</b>: Unesco <code>..-</code></div>
+                    <div><b>V</b>: Versikaro <code>...-</code></div>
+                    <div><b>W</b>: Winoto <code>.--</code></div>
+                    <div><b>X</b>: Xoxendero <code>-..-</code></div>
+                    <div><b>Y</b>: Yosimoto <code>-.--</code></div>
+                    <div><b>Z</b>: Zoroaster <code>--..</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-materi-box hidden" id="sub-pohon">
+            <h3>3. Pohon Morse &amp; Cara Membacanya</h3>
+            <p>Mulai dari <b>⊕</b>: jalur ke kanan (→) = <b>titik (<code>.</code>)</b>, turun ke bawah (↓) = <b>strip (<code>-</code>)</b>.</p>
+
+            <div class="tree-svg-box">
+                <svg width="840" height="630" viewBox="0 0 840 630" role="img" aria-label="Diagram Pohon Morse">
+                    <text x="108" y="24" font-size="13" font-weight="bold" fill="#0f172a">. ➔</text>
+                    <rect x="22" y="47" width="24" height="5" fill="#0f172a"/>
+                    <text x="30" y="76" font-size="14" font-weight="bold" fill="#0f172a">↓</text>
+
+                    <line x1="50" y1="50" x2="770" y2="50" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="50" y1="50" x2="50" y2="585" stroke="#334155" stroke-width="2.5"/>
+
+                    <line x1="150" y1="50" x2="150" y2="280" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="150" y1="125" x2="340" y2="125" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="150" y1="200" x2="245" y2="200" stroke="#334155" stroke-width="2.5"/>
+
+                    <line x1="445" y1="50" x2="445" y2="125" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="445" y1="125" x2="540" y2="125" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="635" y1="50" x2="635" y2="125" stroke="#334155" stroke-width="2.5"/>
+
+                    <line x1="50" y1="345" x2="540" y2="345" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="150" y1="345" x2="150" y2="465" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="150" y1="405" x2="245" y2="405" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="340" y1="345" x2="340" y2="405" stroke="#334155" stroke-width="2.5"/>
+
+                    <line x1="50" y1="525" x2="340" y2="525" stroke="#334155" stroke-width="2.5"/>
+                    <line x1="150" y1="525" x2="150" y2="585" stroke="#334155" stroke-width="2.5"/>
+
+                    <circle cx="50" cy="50" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                    <text x="50" y="55" text-anchor="middle" font-size="14" font-weight="bold">⊕</text>
+
+                    <circle cx="150" cy="50" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="150" y="55" text-anchor="middle" font-size="13" font-weight="bold">E</text>
+                    <circle cx="445" cy="50" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="445" y="55" text-anchor="middle" font-size="13" font-weight="bold">I</text>
+                    <circle cx="635" cy="50" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="635" y="55" text-anchor="middle" font-size="13" font-weight="bold">S</text>
+                    <circle cx="770" cy="50" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="770" y="55" text-anchor="middle" font-size="13" font-weight="bold">H</text>
+
+                    <circle cx="150" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="150" y="130" text-anchor="middle" font-size="13" font-weight="bold">A</text>
+                    <circle cx="245" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="245" y="130" text-anchor="middle" font-size="13" font-weight="bold">R</text>
+                    <circle cx="340" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="340" y="130" text-anchor="middle" font-size="13" font-weight="bold">L</text>
+                    <circle cx="150" cy="200" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="150" y="205" text-anchor="middle" font-size="13" font-weight="bold">W</text>
+                    <circle cx="245" cy="200" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="245" y="205" text-anchor="middle" font-size="13" font-weight="bold">P</text>
+                    <circle cx="150" cy="280" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="150" y="285" text-anchor="middle" font-size="13" font-weight="bold">J</text>
+
+                    <circle cx="445" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="445" y="130" text-anchor="middle" font-size="13" font-weight="bold">U</text>
+                    <circle cx="540" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="540" y="130" text-anchor="middle" font-size="13" font-weight="bold">F</text>
+                    <circle cx="635" cy="125" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/><text x="635" y="130" text-anchor="middle" font-size="13" font-weight="bold">V</text>
+
+                    <circle cx="50" cy="345" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="50" y="350" text-anchor="middle" font-size="13" font-weight="bold">T</text>
+                    <circle cx="150" cy="345" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="150" y="350" text-anchor="middle" font-size="13" font-weight="bold">N</text>
+                    <circle cx="340" cy="345" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="340" y="350" text-anchor="middle" font-size="13" font-weight="bold">D</text>
+                    <circle cx="540" cy="345" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="540" y="350" text-anchor="middle" font-size="13" font-weight="bold">B</text>
+                    <circle cx="150" cy="405" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="150" y="410" text-anchor="middle" font-size="13" font-weight="bold">K</text>
+                    <circle cx="245" cy="405" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="245" y="410" text-anchor="middle" font-size="13" font-weight="bold">C</text>
+                    <circle cx="340" cy="405" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="340" y="410" text-anchor="middle" font-size="13" font-weight="bold">X</text>
+                    <circle cx="150" cy="465" r="18" fill="#fed7aa" stroke="#f97316" stroke-width="2.5"/><text x="150" y="470" text-anchor="middle" font-size="13" font-weight="bold">Y</text>
+
+                    <circle cx="50" cy="525" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><text x="50" y="530" text-anchor="middle" font-size="13" font-weight="bold">M</text>
+                    <circle cx="150" cy="525" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><text x="150" y="530" text-anchor="middle" font-size="13" font-weight="bold">G</text>
+                    <circle cx="340" cy="525" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><text x="340" y="530" text-anchor="middle" font-size="13" font-weight="bold">Z</text>
+                    <circle cx="50" cy="585" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><text x="50" y="590" text-anchor="middle" font-size="13" font-weight="bold">O</text>
+                    <circle cx="150" cy="585" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><text x="150" y="590" text-anchor="middle" font-size="13" font-weight="bold">Q</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('#subMateriNav .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#subMateriNav .chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const sub = btn.dataset.sub;
+            document.getElementById('sub-pola').classList.toggle('hidden', sub !== 'pola');
+            document.getElementById('sub-substitusi').classList.toggle('hidden', sub !== 'substitusi');
+            document.getElementById('sub-pohon').classList.toggle('hidden', sub !== 'pohon');
+        });
+    });
+</script>
+</body>
+</html>
